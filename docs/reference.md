@@ -24,9 +24,11 @@ Hero is an **Available** Capell package in the **Capell Essentials** product gro
 ### Filament classes
 
 - `HeroBackgroundSchema`
+- `HeroEditor`
 - `HeroBackgroundThemeSchemaExtender`
 - `HeroBackgroundWidgetAssetSchemaExtender`
 - `HeroBackgroundWidgetSchemaExtender`
+- `HeroPageSchemaExtender`
 
 ### Actions
 

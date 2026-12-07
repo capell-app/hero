@@ -3,6 +3,26 @@
 declare(strict_types=1);
 
 return [
+    'page_hero' => [
+        'tab' => 'Hero',
+        'add' => 'Add hero',
+        'text' => 'Hero text',
+        'style' => 'Hero style',
+        'asset_source' => 'Hero images from',
+        'height' => 'Hero height',
+        'header_over' => 'Place header over hero',
+        'styles' => [
+            'default' => 'Default',
+            'editorial' => 'Editorial',
+            'immersive' => 'Immersive',
+            'compact' => 'Compact',
+        ],
+        'asset_sources' => [
+            'element' => 'Layout element',
+            'page' => 'This page',
+            'mixed' => 'This page, then layout element',
+        ],
+    ],
     'hero_background' => [
         'label' => 'Hero background',
         'mode' => 'Hero background',

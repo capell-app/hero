@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\Hero\Providers;
 
+use Capell\Admin\Contracts\Extenders\PageSchemaExtender;
 use Capell\Core\Data\VendorAssetData;
 use Capell\Core\Enums\PackageTypeEnum;
 use Capell\Core\Facades\CapellCore;
@@ -12,6 +13,7 @@ use Capell\Hero\Console\Commands\SetupCommand;
 use Capell\Hero\Filament\Extenders\HeroBackgroundThemeSchemaExtender;
 use Capell\Hero\Filament\Extenders\HeroBackgroundWidgetAssetSchemaExtender;
 use Capell\Hero\Filament\Extenders\HeroBackgroundWidgetSchemaExtender;
+use Capell\Hero\Filament\Extenders\HeroPageSchemaExtender;
 use Capell\Hero\View\Components\Widget\Hero;
 use Capell\LayoutBuilder\Contracts\Extenders\WidgetAssetSchemaExtender;
 use Capell\LayoutBuilder\Contracts\Extenders\WidgetSchemaExtender;
@@ -90,5 +92,6 @@ final class HeroServiceProvider extends AbstractPackageServiceProvider
         $this->app->tag(HeroBackgroundThemeSchemaExtender::class, HeroBackgroundThemeSchemaExtender::TAG);
         $this->app->tag(HeroBackgroundWidgetSchemaExtender::class, WidgetSchemaExtender::TAG);
         $this->app->tag(HeroBackgroundWidgetAssetSchemaExtender::class, WidgetAssetSchemaExtender::TAG);
+        $this->app->tag(HeroPageSchemaExtender::class, PageSchemaExtender::TAG);
     }
 }

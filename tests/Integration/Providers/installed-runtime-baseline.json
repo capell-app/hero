@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "origin/main",
-                "commit": "a6931e60ff901ee9a0ff072979ce1cdaf7771066",
+                "ref": "HEAD",
+                "commit": "49fb25b638f62ecf32a407719cebcb5fa4f430dd",
                 "providers": {
-                    "Providers/HeroServiceProvider.php": "469d521754124622c0b7fad96340c21175ab33fd95b450e867459adc8b0ca1a5"
+                    "Providers/HeroServiceProvider.php": "a0404fb2493669e3683127529f092d7f1c42027a9e0da49e5977e21ca6075e10"
                 },
                 "configure": null
             },
@@ -61,6 +61,9 @@
                     }
                 },
                 "tagged-consumers": {
+                    "capell.page_schema.extenders": [
+                        "Capell\\Hero\\Filament\\Extenders\\HeroPageSchemaExtender"
+                    ],
                     "capell.theme_schema.extenders": [
                         "Capell\\Hero\\Filament\\Extenders\\HeroBackgroundThemeSchemaExtender"
                     ],
@@ -72,6 +75,9 @@
                     ]
                 },
                 "tags": {
+                    "capell.page_schema.extenders": [
+                        "Capell\\Hero\\Filament\\Extenders\\HeroPageSchemaExtender"
+                    ],
                     "capell.theme_schema.extenders": [
                         "Capell\\Hero\\Filament\\Extenders\\HeroBackgroundThemeSchemaExtender"
                     ],
@@ -124,6 +130,9 @@
                     ]
                 },
                 "tagged-consumers": {
+                    "capell.page_schema.extenders": [
+                        "Capell\\Hero\\Filament\\Extenders\\HeroPageSchemaExtender"
+                    ],
                     "capell.theme_schema.extenders": [
                         "Capell\\Hero\\Filament\\Extenders\\HeroBackgroundThemeSchemaExtender"
                     ],
@@ -135,6 +144,9 @@
                     ]
                 },
                 "tags": {
+                    "capell.page_schema.extenders": [
+                        "Capell\\Hero\\Filament\\Extenders\\HeroPageSchemaExtender"
+                    ],
                     "capell.theme_schema.extenders": [
                         "Capell\\Hero\\Filament\\Extenders\\HeroBackgroundThemeSchemaExtender"
                     ],
