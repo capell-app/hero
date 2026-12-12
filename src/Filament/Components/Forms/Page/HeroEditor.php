@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\Hero\Filament\Components\Forms\Page;
 
-use Capell\Admin\Enums\TinyEditorProfile;
-use Capell\Admin\Filament\Components\Forms\ContentEditor;
-use Capell\Admin\Filament\Components\Forms\Editor\ContentBuilder;
 use Capell\Admin\Filament\Components\Forms\Editor\RichEditor;
-use Capell\Admin\Filament\Components\Forms\Editor\TinyEditor;
 use Capell\Core\Contracts\Pageable;
 use Capell\Core\Models\Translation;
 use Capell\LayoutBuilder\Models\WidgetAsset;
@@ -22,6 +18,9 @@ use Illuminate\Database\Eloquent\Builder;
  */
 class HeroEditor extends Group
 {
+    /** @var list<string> */
+    public const array DEFAULT_TOOLBAR = ['bold', 'italic', 'link'];
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -43,14 +42,29 @@ class HeroEditor extends Group
                 return (bool) $get('../../meta.show_hero') && ! $this->hasPageWidgetHeroAssets($page);
             })
             ->schema([
-                ContentEditor::make('hero')
+                // A compact editor: the hero holds a line or two of text. Developers choose
+                // the buttons with the capell-hero.text_toolbar config option.
+                RichEditor::make('hero')
                     ->label(__('capell-hero::form.page_hero.text'))
-                    ->tap(
-                        fn (ContentBuilder|RichEditor|TinyEditor $component): ContentBuilder|RichEditor|TinyEditor => $component instanceof TinyEditor
-                            ? $component->profile(TinyEditorProfile::Simple->value)
-                            : $component,
-                    ),
+                    ->toolbarButtons(self::toolbarButtons()),
             ]);
+    }
+
+    /**
+     * @return array<int, string|array<int, string>>
+     */
+    public static function toolbarButtons(): array
+    {
+        $buttons = config('capell-hero.text_toolbar');
+
+        if (! is_array($buttons) || $buttons === []) {
+            return self::DEFAULT_TOOLBAR;
+        }
+
+        return array_values(array_filter(
+            $buttons,
+            static fn (mixed $button): bool => is_string($button) || (is_array($button) && array_filter($button, is_string(...)) === $button),
+        ));
     }
 
     protected function hasPageWidgetHeroAssets(Pageable $page): bool

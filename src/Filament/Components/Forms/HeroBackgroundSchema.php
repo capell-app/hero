@@ -92,7 +92,8 @@ final class HeroBackgroundSchema
         $modeSelect = $extraModeComponents[0];
 
         $fieldset = Fieldset::make(__('capell-hero::form.hero_background.label'))
-            ->columns(['default' => 1, 'md' => 2, 'xl' => 3])
+            ->columns(1)
+            ->columnSpanFull()
             ->schema([
                 $modeSelect,
                 ColorPicker::make('hero_background.background_color')
@@ -137,7 +138,8 @@ final class HeroBackgroundSchema
     private static function mediaSettingsFieldset(string $defaultMode, bool $withMetaStatePath = false): Fieldset
     {
         $fieldset = Fieldset::make(__('capell-hero::form.hero_media.label'))
-            ->columns(['default' => 1, 'md' => 2, 'xl' => 3])
+            ->columns(1)
+            ->columnSpanFull()
             ->schema([
                 Select::make('hero_media.mode')
                     ->label(__('capell-hero::form.hero_media.mode'))
@@ -174,7 +176,8 @@ final class HeroBackgroundSchema
     private static function mediaUploadsFieldset(string $prefix = ''): Fieldset
     {
         return Fieldset::make(__('capell-hero::form.hero_media.uploads_label'))
-            ->columns(['default' => 1, 'lg' => 3])
+            ->columns(1)
+            ->columnSpanFull()
             ->schema(array_map(static fn (Field $field): Field => $field
                 ->helperText(fn (Get $get): string => __('capell-hero::form.hero_media.upload_help.' . (self::mediaMode($get, $prefix . 'hero_media.mode') === HeroMediaData::ModeCustom && $prefix === 'meta.' ? 'custom_asset' : self::mediaMode($get, $prefix . 'hero_media.mode'))))
                 ->hintAction(Action::make('useCustomMedia')

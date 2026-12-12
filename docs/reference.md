@@ -21,6 +21,10 @@ Hero is an **Available** Capell package in the **Capell Essentials** product gro
 
 - `Capell\Hero\Providers\HeroServiceProvider`
 
+### Config files
+
+- `packages/hero/config/capell-hero.php`
+
 ### Filament classes
 
 - `HeroBackgroundSchema`

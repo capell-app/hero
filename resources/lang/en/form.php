@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 return [
     'page_hero' => [
-        'tab' => 'Hero',
+        'options' => 'Hero options',
+        'show' => 'Show hero',
         'add' => 'Add hero',
         'text' => 'Hero text',
         'style' => 'Hero style',
@@ -32,8 +33,8 @@ return [
         'overlay_style' => 'Overlay style',
         'overlay_opacity' => 'Overlay strength',
         'theme_helper' => 'Pages using this theme inherit this hero background unless the widget or widget asset overrides it.',
-        'widget_helper' => 'This widget uses the site theme hero background by default. Choose custom to override it here, or off to disable the decorative layer.',
-        'asset_helper' => 'This widget asset inherits the widget or theme hero background by default. Choose off when the asset image should stand alone.',
+        'widget_helper' => 'Uses the site theme hero background by default. Choose custom to override it, or off to remove the decorative layer.',
+        'asset_helper' => 'Inherits the widget or theme hero background by default. Choose off to let the asset image stand alone.',
         'mode_options' => [
             'inherit' => 'Use theme/widget',
             'default' => 'Default overlay',

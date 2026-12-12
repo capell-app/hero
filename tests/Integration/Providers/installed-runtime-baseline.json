@@ -4,10 +4,10 @@
     "scenarios": {
         "default": {
             "source": {
-                "ref": "HEAD",
-                "commit": "49fb25b638f62ecf32a407719cebcb5fa4f430dd",
+                "ref": "01478c6ddb752858ab49b69c646be7658018811a",
+                "commit": "01478c6ddb752858ab49b69c646be7658018811a",
                 "providers": {
-                    "Providers/HeroServiceProvider.php": "a0404fb2493669e3683127529f092d7f1c42027a9e0da49e5977e21ca6075e10"
+                    "Providers/HeroServiceProvider.php": "8a8d5e7f99c08eebabff06cad992b595d225289874258723039785d9ea561c67"
                 },
                 "configure": null
             },
@@ -19,6 +19,18 @@
                 "commands": {
                     "capell:hero-setup": "Capell\\Hero\\Console\\Commands\\SetupCommand"
                 },
+                "config-defaults": {
+                    "capell-hero.php": {
+                        "text_toolbar": ["bold", "italic", "link"]
+                    }
+                },
+                "config-keys": [
+                    "capell-hero",
+                    "capell-hero.text_toolbar",
+                    "capell-hero.text_toolbar.0",
+                    "capell-hero.text_toolbar.1",
+                    "capell-hero.text_toolbar.2"
+                ],
                 "config-values": {
                     "app.providers": [
                         "Capell\\Hero\\Providers\\HeroServiceProvider"
@@ -124,6 +136,18 @@
                 "commands": {
                     "capell:hero-setup": "Capell\\Hero\\Console\\Commands\\SetupCommand"
                 },
+                "config-defaults": {
+                    "capell-hero.php": {
+                        "text_toolbar": ["bold", "italic", "link"]
+                    }
+                },
+                "config-keys": [
+                    "capell-hero",
+                    "capell-hero.text_toolbar",
+                    "capell-hero.text_toolbar.0",
+                    "capell-hero.text_toolbar.1",
+                    "capell-hero.text_toolbar.2"
+                ],
                 "config-values": {
                     "app.providers": [
                         "Capell\\Hero\\Providers\\HeroServiceProvider"

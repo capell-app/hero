@@ -11,7 +11,7 @@ Videos are ordinary files you upload yourself (MP4 or WebM), with separate versi
 Slides change every eight seconds and wait while a mouse rests on them. With no slides added, the banner shows the hero title and text saved on the page itself.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/hero).
-- **Licence:** Check the licence terms on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/hero).
+- **Licence:** Published under MIT in `composer.json`.
 - **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0`, `capell-app/core ^1.0.87`, `capell-app/frontend ^1.0`, `capell-app/layout-builder ^1.0`, `capell-app/theme-foundation ^1.0`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-package-tools ^1.0`.
 - **Install:** `composer require capell-app/hero:@beta`.
 
@@ -27,6 +27,7 @@ Prepared Data objects and resolution Actions keep media and background decisions
 
 ## Configure
 
+- **Configuration files:** `config/capell-hero.php`.
 - **Commands:** `php artisan capell:hero-setup`.
 
 ## Limits And Pitfalls
@@ -49,7 +50,7 @@ Prepared Data objects and resolution Actions keep media and background decisions
 - Permissions: no package permission declarations or Shield gates detected; host access rules still apply.
 - Public routes: none declared.
 - Database changes: no package migrations declared.
-- Config: no package config files.
+- Config: `config/capell-hero.php`.
 - Settings: no package settings declared.
 - Queues or schedules: none declared.
 - Cache tags: `hero`.
@@ -72,6 +73,7 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 
 - [Package docs](docs/README.md)
 - [Overview](docs/overview.md)
+- Configuration files: [`config/capell-hero.php`](config/capell-hero.php).
 - [Troubleshooting](#troubleshooting)
 - [Developer reference](docs/reference.md)
 - [Marketplace assets](docs/assets/marketplace/)

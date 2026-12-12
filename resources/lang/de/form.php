@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 return [
     'page_hero' => [
-        'tab' => 'Hero',
+        'options' => 'Hero-Optionen',
+        'show' => 'Hero anzeigen',
         'add' => 'Hero hinzufügen',
         'text' => 'Hero-Text',
         'style' => 'Hero-Stil',

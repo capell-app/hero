@@ -7,6 +7,13 @@ use Capell\Core\Models\Page;
 use Capell\LayoutBuilder\Models\Widget;
 use Capell\LayoutBuilder\Models\WidgetAsset;
 use Capell\Tests\Support\Concerns\CreatesAdminUser;
+use Filament\Actions\Testing\TestAction;
+use Filament\Forms\Components\RichEditor;
+use Filament\Schemas\Components\Actions;
+use Filament\Schemas\Components\Tabs\Tab;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
 uses(CreatesAdminUser::class);
@@ -33,31 +40,100 @@ function heroPageWithText(array $pageMeta): Page
     return $page;
 }
 
-it('keeps the hero text and options hidden while the hero is off', function (): void {
+/** @return array<int, mixed> */
+function editorFormComponents(Testable $editor): array
+{
+    $instance = $editor->instance();
+    assert($instance instanceof EditPage);
+
+    return $instance->getSchema('form')?->getFlatComponents(withHidden: true) ?? [];
+}
+
+/** The key of the Add hero / Hero options line in the first language, within the form schema. */
+function heroLineKey(Testable $editor): string
+{
+    foreach (editorFormComponents($editor) as $component) {
+        if ($component instanceof Actions && str_ends_with((string) $component->getKey(), 'hero-line')) {
+            return Str::after((string) $component->getKey(), 'form.');
+        }
+    }
+
+    throw new RuntimeException('The page editor has no hero line.');
+}
+
+function heroAction(string $name, string $key): TestAction
+{
+    return TestAction::make($name)->schemaComponent($key, schema: 'form');
+}
+
+/** @return list<string> */
+function editorTabLabels(Testable $editor): array
+{
+    $labels = [];
+
+    foreach (editorFormComponents($editor) as $component) {
+        if ($component instanceof Tab) {
+            $label = $component->getLabel();
+            $labels[] = is_string($label) ? $label : '';
+        }
+    }
+
+    return $labels;
+}
+
+it('has no Hero tab, offers Add hero on the Content tab and keeps the hero text hidden while the page has no hero', function (): void {
     $page = heroPageWithText(['show_hero' => false, 'hero_style' => 'immersive']);
 
-    Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])
-        ->assertSeeText([__('capell-hero::form.page_hero.tab'), __('capell-hero::form.page_hero.add')])
+    $editor = Livewire::test(EditPage::class, ['record' => $page->getRouteKey()]);
+
+    expect(editorTabLabels($editor))->not->toContain('Hero');
+
+    $line = heroLineKey($editor);
+    $editor->assertActionVisible(heroAction('addHero', $line))
+        ->assertDontSeeText(__('capell-hero::form.page_hero.options'))
         ->assertDontSeeText(__('capell-hero::form.page_hero.text'))
-        ->assertFormFieldHidden('meta.hero_style')
         ->call('save')
         ->assertHasNoFormErrors();
 
-    // Hidden options are kept, so switching the hero back on restores them.
+    // Options are kept while there is no hero, so adding it again restores them.
     expect($page->refresh()->meta)->toMatchArray(['show_hero' => false, 'hero_style' => 'immersive']);
 });
 
-it('reveals the hero text and options when the hero is added and saves the choice', function (): void {
+it('adds the hero from the Content tab, shows its text and saves the choice', function (): void {
     $page = heroPageWithText(['show_hero' => false]);
 
-    Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])
-        ->fillForm(['meta.show_hero' => true])
+    $editor = Livewire::test(EditPage::class, ['record' => $page->getRouteKey()]);
+    $line = heroLineKey($editor);
+
+    $editor->callAction(heroAction('addHero', $line))
+        ->assertSchemaStateSet(['meta.show_hero' => true])
         ->assertSeeText(__('capell-hero::form.page_hero.text'))
-        ->assertFormFieldVisible('meta.hero_style')
+        ->assertActionVisible(heroAction('heroOptions', $line))
         ->call('save')
         ->assertHasNoFormErrors();
 
     expect($page->refresh()->meta)->toHaveKey('show_hero', true);
+});
+
+it('changes the hero options and removes the hero from Hero options', function (): void {
+    $page = heroPageWithText(['show_hero' => true]);
+
+    $editor = Livewire::test(EditPage::class, ['record' => $page->getRouteKey()]);
+    $options = heroAction('heroOptions', heroLineKey($editor));
+
+    $editor->callAction($options, ['show_hero' => true, 'hero_style' => 'compact', 'hero_asset_source' => 'element', 'hero_height' => '60vh', 'header_over_hero' => true])
+        ->assertHasNoActionErrors()
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($page->refresh()->meta)->toMatchArray(['show_hero' => true, 'hero_style' => 'compact', 'hero_height' => '60vh', 'header_over_hero' => true]);
+
+    $editor->callAction($options, ['show_hero' => false, 'hero_style' => 'compact', 'hero_asset_source' => 'element'])
+        ->assertDontSeeText(__('capell-hero::form.page_hero.text'))
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($page->refresh()->meta)->toMatchArray(['show_hero' => false, 'hero_style' => 'compact']);
 });
 
 it('shows an older page as having a hero and stores nothing until someone switches it off', function (): void {
@@ -87,8 +163,9 @@ it('leaves the hero text to a hero widget placed on the page', function (): void
         ->page($page)
         ->createOne();
 
-    Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])
-        ->assertFormFieldVisible('meta.hero_style')
+    $editor = Livewire::test(EditPage::class, ['record' => $page->getRouteKey()]);
+
+    $editor->assertActionVisible(heroAction('heroOptions', heroLineKey($editor)))
         ->assertDontSeeText(__('capell-hero::form.page_hero.text'));
 });
 
@@ -102,4 +179,35 @@ it('treats a stored null like no choice, so a save without edits keeps the live 
         ->assertHasNoFormErrors();
 
     expect($page->refresh()->meta['show_hero'] ?? null)->not->toBeFalse();
+});
+
+/** @return list<string> */
+function heroToolbar(Testable $editor): array
+{
+    foreach (editorFormComponents($editor) as $component) {
+        if ($component instanceof RichEditor && $component->getName() === 'hero') {
+            return array_values(Arr::flatten($component->getToolbarButtons()));
+        }
+    }
+
+    throw new RuntimeException('The page editor has no hero text editor.');
+}
+
+it('gives the hero text a compact editor with bold, italic and link by default', function (): void {
+    $page = heroPageWithText(['show_hero' => true]);
+
+    $editor = Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])
+        ->assertSeeText(__('capell-hero::form.page_hero.text'));
+
+    expect(heroToolbar($editor))->toBe(['bold', 'italic', 'link']);
+});
+
+it('uses the hero text toolbar a developer configures', function (): void {
+    config(['capell-hero.text_toolbar' => ['bold', 'underline', 'link', 'bulletList']]);
+    $page = heroPageWithText(['show_hero' => true]);
+
+    $editor = Livewire::test(EditPage::class, ['record' => $page->getRouteKey()])
+        ->assertSeeText(__('capell-hero::form.page_hero.text'));
+
+    expect(heroToolbar($editor))->toBe(['bold', 'underline', 'link', 'bulletList']);
 });

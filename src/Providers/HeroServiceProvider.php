@@ -35,6 +35,7 @@ final class HeroServiceProvider extends AbstractPackageServiceProvider
     {
         $package
             ->name(self::$name)
+            ->hasConfigFile('capell-hero')
             ->hasTranslations()
             ->hasCommands([
                 SetupCommand::class,

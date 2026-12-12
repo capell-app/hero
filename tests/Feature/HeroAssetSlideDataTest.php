@@ -95,6 +95,6 @@ it('renders prepared related hero content without queries or public editor conte
     }
 
     expect($html)->toContain('Prepared related summary', 'href="/related"', 'Read more', '&lt;script&gt;')
-        ->not->toContain('<script>', 'widget_key', 'site_id', 'page_id')
+        ->not->toContain('<script>')->not->toContain('widget_key')->not->toContain('site_id')->not->toContain('page_id')
         ->and($queries)->toBe([]);
 });

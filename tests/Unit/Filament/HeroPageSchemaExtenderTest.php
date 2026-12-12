@@ -5,23 +5,23 @@ declare(strict_types=1);
 use Capell\Admin\Enums\PageTranslationSchemaHookEnum;
 use Capell\Hero\Filament\Components\Forms\Page\HeroEditor;
 use Capell\Hero\Filament\Extenders\HeroPageSchemaExtender;
-use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Forms\Components\Hidden;
+use Filament\Schemas\Components\Actions;
 use Filament\Schemas\Schema;
 
-it('adds the hero tab and puts the hero text after each translated title', function (): void {
+it('adds no tab, puts the hero line and text after each translated title and keeps the page hero fields in the form', function (): void {
     $extender = new HeroPageSchemaExtender;
 
-    $tabs = $extender->extendTabs(Schema::make(), []);
-    $tab = $tabs[0] ?? null;
-
-    expect($tabs)->toHaveCount(1)
-        ->and($tab)->toBeInstanceOf(Tab::class);
-    assert($tab instanceof Tab);
-
-    expect($tab->getLabel())->toBe(__('capell-hero::form.page_hero.tab'))
+    expect($extender->extendTabs(Schema::make(), []))->toBe([])
         ->and($extender->extendTranslationComponentsForHook(Schema::make(), PageTranslationSchemaHookEnum::AfterTitle))
-        ->sequence(fn ($component) => $component->toBeInstanceOf(HeroEditor::class))
+        ->sequence(
+            fn ($component) => $component->toBeInstanceOf(Actions::class),
+            fn ($component) => $component->toBeInstanceOf(HeroEditor::class),
+        )
         ->and($extender->extendTranslationComponentsForHook(Schema::make(), PageTranslationSchemaHookEnum::AfterContentEditor))
         ->toBe([])
-        ->and($extender->extendSidebarComponents(Schema::make()))->toBe([]);
+        ->and(array_map(
+            static fn (mixed $component): ?string => $component instanceof Hidden ? $component->getName() : null,
+            $extender->extendSidebarComponents(Schema::make()),
+        ))->toBe(['meta.show_hero', 'meta.hero_style', 'meta.hero_asset_source', 'meta.hero_height', 'meta.header_over_hero']);
 });
